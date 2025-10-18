@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Bilangan Biner - Multimedia Interaktif</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+            padding: 20px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+        }
+
+        .logo-title {
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .developer-info {
+            color: #bdc3c7;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .menu-item {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            margin: 10px 0;
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            color: #ecf0f1;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: #3498db;
+            transform: translateX(5px);
+        }
+
+        .menu-item.active {
+            background: #3498db;
+            border-color: #2980b9;
+        }
+
+        .menu-item.materi { border-left: 4px solid #3498db; }
+        .menu-item.latihan { border-left: 4px solid #e74c3c; }
+        .menu-item.simulasi { border-left: 4px solid #f39c12; }
+        .menu-item.evaluasi { border-left: 4px solid #27ae60; }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            background: rgba(255,255,255,0.95);
+        }
+
+        .content-section {
+            display: none;
+            animation: slideInRight 0.5s ease-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            animation: bounceIn 1s ease-out;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: #7f8c8d;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        /* Materi Styles */
+        .materi-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .materi-page {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .materi-page.active {
+            display: block;
+        }
+
+        .materi-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .materi-content {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #34495e;
+        }
+
+        .binary-example {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn.prev {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .nav-btn.next {
+            background: #27ae60;
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .page-indicator {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 16px;
+            color: #7f8c8d;
+        }
+
+        /* Latihan Styles */
+        .exercise-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .exercise-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .exercise-question {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .exercise-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #bdc3c7;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .check-btn {
+            background: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .check-btn:hover {
+            background: #2980b9;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .result.correct {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+
+        .result.incorrect {
+            background: #fadbd8;
+            color: #e74c3c;
+        }
+
+        /* Simulasi Styles */
+        .simulator {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .converter-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 16px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .converter-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #bdc3c7;
+            border-radius: 10px;
+            font-size: 18px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .convert-btn {
+            background: #f39c12;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .convert-btn:hover {
+            background: #e67e22;
+        }
+
+        .conversion-result {
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            text-align: center;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-progress {
+            font-size: 18px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        .timer {
+            font-size: 20px;
+            color: #e74c3c;
+            font-weight: bold;
+            background: #fadbd8;
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+
+        .question-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            margin: 10px 0;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .option:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+
+        .option.selected {
+            background: #bbdefb;
+            border-color: #1976d2;
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .quiz-result {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .score-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 20px 0;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .animated-text {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .letter {
+            display: inline-block;
+            animation: bounceIn 0.6s ease-out;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container"><!-- Sidebar -->
+   <div class="sidebar">
+    <div class="logo-section">
+     <div class="logo-title" id="app-title">
+      Sistem Bilangan Biner
+     </div>
+     <div class="developer-info">
+      <div>
+       Pengembang:
+      </div>
+      <div id="developer-name">
+       Dinar Riaddin, M.Pd.
+      </div>
+      <div>
+       Dosen <span id="institution">UIN A.M Sangadji Ambon</span>
+      </div>
+     </div>
+    </div>
+    <nav><button class="menu-item materi active" onclick="showSection('materi')"> 📚 Materi </button> <button class="menu-item latihan" onclick="showSection('latihan')"> ✏️ Latihan </button> <button class="menu-item simulasi" onclick="showSection('simulasi')"> 🔧 Simulasi </button> <button class="menu-item evaluasi" onclick="showSection('evaluasi')"> 📝 Evaluasi </button>
+    </nav>
+   </div><!-- Main Content -->
+   <div class="main-content"><!-- Materi Section -->
+    <div id="materi" class="content-section active">
+     <div class="page-header">
+      <h1 class="page-title">Materi Pembelajaran</h1>
+      <p class="page-subtitle">Sistem Bilangan Biner - Bahasa Mesin Komputer</p>
+     </div>
+     <div class="materi-container"><!-- Page 1 -->
+      <div class="materi-page active" id="page-1">
+       <h2 class="materi-title animated-text">Pengantar Sistem Bilangan</h2>
+       <div class="materi-content">
+        <p class="animated-text">Selamat datang dalam pembelajaran sistem bilangan biner! Sistem bilangan adalah cara untuk merepresentasikan angka menggunakan simbol-simbol tertentu.</p>
+        <p class="animated-text">Dalam kehidupan sehari-hari, kita menggunakan sistem bilangan desimal (basis 10) yang menggunakan 10 digit: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.</p>
+        <div class="binary-example"><strong>Contoh Sistem Desimal:</strong><br>
+          123 = 1×10² + 2×10¹ + 3×10⁰
+        </div>
+       </div>
+      </div><!-- Page 2 -->
+      <div class="materi-page" id="page-2">
+       <h2 class="materi-title">Apa itu Sistem Bilangan Biner?</h2>
+       <div class="materi-content">
+        <p>Sistem bilangan biner adalah sistem bilangan basis 2 yang hanya menggunakan dua digit: <strong>0</strong> dan <strong>1</strong>.</p>
+        <p>Sistem ini merupakan bahasa dasar komputer karena komputer hanya dapat memahami dua kondisi: ON (1) dan OFF (0).</p>
+        <div class="binary-example"><strong>Digit Biner:</strong><br>
+          0 = OFF/False<br>
+          1 = ON/True
+        </div>
+       </div>
+      </div><!-- Page 3 -->
+      <div class="materi-page" id="page-3">
+       <h2 class="materi-title">Mengapa Komputer Menggunakan Biner?</h2>
+       <div class="materi-content">
+        <p>Komputer menggunakan sistem biner karena:</p>
+        <ul>
+         <li><strong>Sederhana:</strong> Hanya dua kondisi yang perlu dikenali</li>
+         <li><strong>Reliable:</strong> Mudah membedakan antara ON dan OFF</li>
+         <li><strong>Efisien:</strong> Cocok dengan sifat elektronik digital</li>
+         <li><strong>Cepat:</strong> Operasi logika menjadi sangat cepat</li>
+        </ul>
+        <div class="binary-example">
+         Transistor = Saklar Elektronik<br>
+          ON = 1, OFF = 0
+        </div>
+       </div>
+      </div><!-- Page 4 -->
+      <div class="materi-page" id="page-4">
+       <h2 class="materi-title">Posisi dan Nilai Tempat Biner</h2>
+       <div class="materi-content">
+        <p>Dalam sistem biner, setiap posisi digit memiliki nilai tempat berupa pangkat 2:</p>
+        <div class="binary-example"><strong>Posisi:</strong> 7 6 5 4 3 2 1 0<br><strong>Nilai:</strong> 128 64 32 16 8 4 2 1<br><strong>Pangkat:</strong> 2⁷ 2⁶ 2⁵ 2⁴ 2³ 2² 2¹ 2⁰
+        </div>
+        <p>Contoh: 1011₂ = 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 8 + 0 + 2 + 1 = 11₁₀</p>
+       </div>
+      </div><!-- Page 5 -->
+      <div class="materi-page" id="page-5">
+       <h2 class="materi-title">Konversi Desimal ke Biner</h2>
+       <div class="materi-content">
+        <p>Untuk mengkonversi bilangan desimal ke biner, gunakan metode pembagian berulang dengan 2:</p>
+        <div class="binary-example"><strong>Contoh: 13₁₀ ke biner</strong><br>
+          13 ÷ 2 = 6 sisa 1<br>
+          6 ÷ 2 = 3 sisa 0<br>
+          3 ÷ 2 = 1 sisa 1<br>
+          1 ÷ 2 = 0 sisa 1<br><br><strong>Hasil: 1101₂</strong>
+        </div>
+       </div>
+      </div><!-- Page 6 -->
+      <div class="materi-page" id="page-6">
+       <h2 class="materi-title">Konversi Biner ke Desimal</h2>
+       <div class="materi-content">
+        <p>Untuk mengkonversi biner ke desimal, kalikan setiap digit dengan nilai tempatnya:</p>
+        <div class="binary-example"><strong>Contoh: 1101₂ ke desimal</strong><br>
+          1×2³ + 1×2² + 0×2¹ + 1×2⁰<br>
+          = 1×8 + 1×4 + 0×2 + 1×1<br>
+          = 8 + 4 + 0 + 1<br><strong>= 13₁₀</strong>
+        </div>
+       </div>
+      </div><!-- Page 7 -->
+      <div class="materi-page" id="page-7">
+       <h2 class="materi-title">Penjumlahan Biner</h2>
+       <div class="materi-content">
+        <p>Aturan penjumlahan biner:</p>
+        <div class="binary-example">
+         0 + 0 = 0<br>
+          0 + 1 = 1<br>
+          1 + 0 = 1<br>
+          1 + 1 = 10 (0 dengan carry 1)
+        </div>
+        <p><strong>Contoh:</strong></p>
+        <div class="binary-example">
+         1011₂ (11₁₀)<br>
+          + 1001₂ (9₁₀)<br>
+          -------<br>
+          10100₂ (20₁₀)
+        </div>
+       </div>
+      </div><!-- Page 8 -->
+      <div class="materi-page" id="page-8">
+       <h2 class="materi-title">Pengurangan Biner</h2>
+       <div class="materi-content">
+        <p>Aturan pengurangan biner:</p>
+        <div class="binary-example">
+         0 - 0 = 0<br>
+          1 - 0 = 1<br>
+          1 - 1 = 0<br>
+          0 - 1 = 1 (dengan borrow 1)
+        </div>
+        <p><strong>Contoh:</strong></p>
+        <div class="binary-example">
+         1011₂ (11₁₀)<br>
+          - 1001₂ (9₁₀)<br>
+          -------<br>
+          0010₂ (2₁₀)
+        </div>
+       </div>
+      </div><!-- Page 9 -->
+      <div class="materi-page" id="page-9">
+       <h2 class="materi-title">Bit dan Byte</h2>
+       <div class="materi-content">
+        <p><strong>Bit</strong> adalah unit terkecil data dalam komputer (binary digit).</p>
+        <p><strong>Byte</strong> adalah kumpulan 8 bit.</p>
+        <div class="binary-example">
+         1 Bit = 1 digit biner (0 atau 1)<br>
+          1 Byte = 8 Bit<br>
+          1 Kilobyte = 1024 Byte<br>
+          1 Megabyte = 1024 Kilobyte
+        </div>
+        <p>Contoh 1 byte: <strong>11010110</strong></p>
+       </div>
+      </div><!-- Page 10 -->
+      <div class="materi-page" id="page-10">
+       <h2 class="materi-title">Representasi Data dalam Biner</h2>
+       <div class="materi-content">
+        <p>Semua data dalam komputer direpresentasikan dalam bentuk biner:</p>
+        <ul>
+         <li><strong>Angka:</strong> Langsung dalam bentuk biner</li>
+         <li><strong>Teks:</strong> Menggunakan kode ASCII/Unicode</li>
+         <li><strong>Gambar:</strong> Pixel dengan nilai RGB</li>
+         <li><strong>Suara:</strong> Sampling digital</li>
+        </ul>
+        <div class="binary-example">
+         Huruf 'A' = 01000001₂ = 65₁₀ (ASCII)
+        </div>
+       </div>
+      </div><!-- Page 11 -->
+      <div class="materi-page" id="page-11">
+       <h2 class="materi-title">Sistem Bilangan Lainnya</h2>
+       <div class="materi-content">
+        <p>Selain biner dan desimal, ada sistem bilangan lain yang digunakan dalam komputer:</p>
+        <ul>
+         <li><strong>Oktal (basis 8):</strong> 0, 1, 2, 3, 4, 5, 6, 7</li>
+         <li><strong>Heksadesimal (basis 16):</strong> 0-9, A-F</li>
+        </ul>
+        <div class="binary-example">
+         15₁₀ = 1111₂ = 17₈ = F₁₆
+        </div>
+       </div>
+      </div><!-- Page 12 -->
+      <div class="materi-page" id="page-12">
+       <h2 class="materi-title">Aplikasi Sistem Biner</h2>
+       <div class="materi-content">
+        <p>Sistem biner digunakan dalam berbagai aplikasi:</p>
+        <ul>
+         <li><strong>Pemrograman:</strong> Operasi logika dan bitwise</li>
+         <li><strong>Jaringan:</strong> Alamat IP dan subnet mask</li>
+         <li><strong>Kriptografi:</strong> Enkripsi dan dekripsi data</li>
+         <li><strong>Kompresi:</strong> Algoritma kompresi data</li>
+         <li><strong>Graphics:</strong> Manipulasi pixel dan warna</li>
+        </ul>
+       </div>
+      </div><!-- Page 13 -->
+      <div class="materi-page" id="page-13">
+       <h2 class="materi-title">Kesimpulan</h2>
+       <div class="materi-content">
+        <p>Sistem bilangan biner adalah fondasi dari semua operasi komputer modern:</p>
+        <ul>
+         <li>Menggunakan hanya digit 0 dan 1</li>
+         <li>Basis dari semua bahasa mesin</li>
+         <li>Memungkinkan operasi logika yang cepat</li>
+         <li>Dasar untuk memahami cara kerja komputer</li>
+        </ul>
+        <div class="binary-example"><strong>Selamat! Anda telah menyelesaikan materi sistem bilangan biner.</strong><br>
+          Lanjutkan ke latihan untuk mempraktikkan pengetahuan Anda!
+        </div>
+       </div>
+      </div>
+      <div class="page-indicator">
+       Halaman <span id="current-page">1</span> dari 13
+      </div>
+      <div class="navigation-buttons"><button class="nav-btn prev" id="prev-btn" onclick="previousPage()" disabled>← Sebelumnya</button> <button class="nav-btn next" id="next-btn" onclick="nextPage()">Selanjutnya →</button>
+      </div>
+     </div>
+    </div><!-- Latihan Section -->
+    <div id="latihan" class="content-section">
+     <div class="page-header">
+      <h1 class="page-title">Latihan Terbimbing</h1>
+      <p class="page-subtitle">Praktikkan konversi bilangan biner</p>
+     </div>
+     <div class="exercise-container">
+      <div class="exercise-item">
+       <div class="exercise-question">
+        1. Konversi 25₁₀ ke bilangan biner:
+       </div><input type="text" class="exercise-input" id="exercise-1" placeholder="Masukkan jawaban dalam biner (contoh: 1101)"> <button class="check-btn" onclick="checkExercise(1, '11001')">Periksa Jawaban</button>
+       <div id="result-1" class="result" style="display: none;"></div>
+      </div>
+      <div class="exercise-item">
+       <div class="exercise-question">
+        2. Konversi 1110₂ ke bilangan desimal:
+       </div><input type="text" class="exercise-input" id="exercise-2" placeholder="Masukkan jawaban dalam desimal"> <button class="check-btn" onclick="checkExercise(2, '14')">Periksa Jawaban</button>
+       <div id="result-2" class="result" style="display: none;"></div>
+      </div>
+      <div class="exercise-item">
+       <div class="exercise-question">
+        3. Hitung: 1011₂ + 1001₂ =
+       </div><input type="text" class="exercise-input" id="exercise-3" placeholder="Masukkan jawaban dalam biner"> <button class="check-btn" onclick="checkExercise(3, '10100')">Periksa Jawaban</button>
+       <div id="result-3" class="result" style="display: none;"></div>
+      </div>
+      <div class="exercise-item">
+       <div class="exercise-question">
+        4. Konversi 63₁₀ ke bilangan biner:
+       </div><input type="text" class="exercise-input" id="exercise-4" placeholder="Masukkan jawaban dalam biner"> <button class="check-btn" onclick="checkExercise(4, '111111')">Periksa Jawaban</button>
+       <div id="result-4" class="result" style="display: none;"></div>
+      </div>
+      <div class="exercise-item">
+       <div class="exercise-question">
+        5. Konversi 10101₂ ke bilangan desimal:
+       </div><input type="text" class="exercise-input" id="exercise-5" placeholder="Masukkan jawaban dalam desimal"> <button class="check-btn" onclick="checkExercise(5, '21')">Periksa Jawaban</button>
+       <div id="result-5" class="result" style="display: none;"></div>
+      </div>
+     </div>
+    </div><!-- Simulasi Section -->
+    <div id="simulasi" class="content-section">
+     <div class="page-header">
+      <h1 class="page-title">Simulasi Konversi</h1>
+      <p class="page-subtitle">Alat konversi bilangan interaktif</p>
+     </div>
+     <div class="simulator">
+      <div class="converter-box">
+       <h3>Konversi Desimal ke Biner</h3>
+       <div class="input-group"><label class="input-label">Masukkan bilangan desimal:</label> <input type="number" class="converter-input" id="decimal-input" placeholder="Contoh: 25" min="0" max="255">
+       </div><button class="convert-btn" onclick="convertDecimalToBinary()">Konversi ke Biner</button>
+       <div class="conversion-result" id="binary-result">
+        Hasil konversi akan muncul di sini
+       </div>
+      </div>
+      <div class="converter-box">
+       <h3>Konversi Biner ke Desimal</h3>
+       <div class="input-group"><label class="input-label">Masukkan bilangan biner:</label> <input type="text" class="converter-input" id="binary-input" placeholder="Contoh: 11001" pattern="[01]*">
+       </div><button class="convert-btn" onclick="convertBinaryToDecimal()">Konversi ke Desimal</button>
+       <div class="conversion-result" id="decimal-result">
+        Hasil konversi akan muncul di sini
+       </div>
+      </div>
+      <div class="converter-box">
+       <h3>Kalkulator Biner</h3>
+       <div class="input-group"><label class="input-label">Bilangan biner pertama:</label> <input type="text" class="converter-input" id="binary-num1" placeholder="Contoh: 1011" pattern="[01]*">
+       </div>
+       <div class="input-group"><label class="input-label">Bilangan biner kedua:</label> <input type="text" class="converter-input" id="binary-num2" placeholder="Contoh: 1001" pattern="[01]*">
+       </div><button class="convert-btn" onclick="addBinaryNumbers()">Tambah (+)</button>
+       <div class="conversion-result" id="addition-result">
+        Hasil penjumlahan akan muncul di sini
+       </div>
+      </div>
+     </div>
+    </div><!-- Evaluasi Section -->
+    <div id="evaluasi" class="content-section">
+     <div class="page-header">
+      <h1 class="page-title">Evaluasi</h1>
+      <p class="page-subtitle">Kuis pilihan ganda - 10 soal</p>
+     </div>
+     <div class="quiz-container">
+      <div class="quiz-header">
+       <div class="quiz-progress">
+        Soal <span id="question-number">1</span> dari 10
+       </div>
+       <div class="timer" id="timer">
+        15:00
+       </div>
+      </div>
+      <div class="question-card" id="quiz-card">
+       <div class="question-text" id="question-text">
+        Loading...
+       </div>
+       <div id="options-container"></div>
+      </div>
+      <div class="quiz-nav"><button class="nav-btn prev" id="quiz-prev" onclick="previousQuestion()" disabled>← Sebelumnya</button> <button class="nav-btn next" id="quiz-next" onclick="nextQuestion()">Selanjutnya →</button>
+      </div>
+      <div class="quiz-result" id="quiz-result" style="display: none;">
+       <h2>Hasil Evaluasi</h2>
+       <div class="score-display" id="final-score">
+        0/10
+       </div>
+       <p id="score-message">Pesan hasil</p><button class="convert-btn" onclick="restartQuiz()">Ulangi Kuis</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        // Global variables
+        let currentPage = 1;
+        let currentQuestion = 0;
+        let quizAnswers = [];
+        let quizTimer;
+        let timeLeft = 900; // 15 minutes in seconds
+        let quizStarted = false;
+        let currentData = [];
+
+        // Default configuration
+        const defaultConfig = {
+            app_title: "Sistem Bilangan Biner",
+            developer_name: "Dinar Riaddin, M.Pd.",
+            institution: "UIN A.M Sangadji Ambon"
+        };
+
+        // Quiz questions
+        const quizQuestions = [
+            {
+                question: "Sistem bilangan biner menggunakan basis berapa?",
+                options: ["Basis 8", "Basis 10", "Basis 2", "Basis 16"],
+                correct: 2
+            },
+            {
+                question: "Konversi 5₁₀ ke bilangan biner adalah:",
+                options: ["101₂", "110₂", "111₂", "100₂"],
+                correct: 0
+            },
+            {
+                question: "Hasil dari 1010₂ dalam bilangan desimal adalah:",
+                options: ["8", "10", "12", "14"],
+                correct: 1
+            },
+            {
+                question: "Dalam sistem biner, 1 + 1 = ?",
+                options: ["1", "10", "11", "0"],
+                correct: 1
+            },
+            {
+                question: "Berapa bit dalam 1 byte?",
+                options: ["4 bit", "6 bit", "8 bit", "10 bit"],
+                correct: 2
+            },
+            {
+                question: "Konversi 1111₂ ke desimal adalah:",
+                options: ["14", "15", "16", "17"],
+                correct: 1
+            },
+            {
+                question: "Hasil dari 1001₂ + 0110₂ adalah:",
+                options: ["1111₂", "1110₂", "1101₂", "1100₂"],
+                correct: 0
+            },
+            {
+                question: "Nilai tempat digit paling kanan dalam biner adalah:",
+                options: ["2⁰", "2¹", "2²", "2³"],
+                correct: 0
+            },
+            {
+                question: "Konversi 20₁₀ ke biner adalah:",
+                options: ["10100₂", "10010₂", "11000₂", "10110₂"],
+                correct: 0
+            },
+            {
+                question: "Mengapa komputer menggunakan sistem biner?",
+                options: ["Lebih mudah dihitung", "Sesuai dengan sifat elektronik ON/OFF", "Lebih cepat", "Semua jawaban benar"],
+                correct: 3
+            }
+        ];
+
+        // Data handler for SDK
+        const dataHandler = {
+            onDataChanged(data) {
+                currentData = data;
+                // Update UI if needed
+            }
+        };
+
+        // Initialize application
+        async function initApp() {
+            // Initialize Data SDK
+            if (window.dataSdk) {
+                const initResult = await window.dataSdk.init(dataHandler);
+                if (!initResult.isOk) {
+                    console.error("Failed to initialize data SDK");
+                }
+            }
+
+            // Initialize Element SDK
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig: defaultConfig,
+                    render: render,
+                    mapToCapabilities: mapToCapabilities,
+                    mapToEditPanelValues: mapToEditPanelValues
+                });
+            }
+
+            // Initialize quiz
+            loadQuestion();
+            animateText();
+        }
+
+        // Render function for Element SDK
+        async function render(config) {
+            const appTitle = config.app_title || defaultConfig.app_title;
+            const developerName = config.developer_name || defaultConfig.developer_name;
+            const institution = config.institution || defaultConfig.institution;
+
+            document.getElementById('app-title').textContent = appTitle;
+            document.getElementById('developer-name').textContent = developerName;
+            document.getElementById('institution').textContent = institution;
+        }
+
+        // Capabilities mapping
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        // Edit panel values mapping
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["app_title", config.app_title || defaultConfig.app_title],
+                ["developer_name", config.developer_name || defaultConfig.developer_name],
+                ["institution", config.institution || defaultConfig.institution]
+            ]);
+        }
+
+        // Navigation functions
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(section).classList.add('active');
+            document.querySelector(`.menu-item.${section}`).classList.add('active');
+            
+            // Start quiz timer if evaluasi section
+            if (section === 'evaluasi' && !quizStarted) {
+                startQuizTimer();
+                quizStarted = true;
+            }
+        }
+
+        // Materi navigation
+        function nextPage() {
+            if (currentPage < 13) {
+                document.getElementById(`page-${currentPage}`).classList.remove('active');
+                currentPage++;
+                document.getElementById(`page-${currentPage}`).classList.add('active');
+                document.getElementById('current-page').textContent = currentPage;
+                
+                // Update navigation buttons
+                document.getElementById('prev-btn').disabled = currentPage === 1;
+                document.getElementById('next-btn').disabled = currentPage === 13;
+                
+                animateText();
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 1) {
+                document.getElementById(`page-${currentPage}`).classList.remove('active');
+                currentPage--;
+                document.getElementById(`page-${currentPage}`).classList.add('active');
+                document.getElementById('current-page').textContent = currentPage;
+                
+                // Update navigation buttons
+                document.getElementById('prev-btn').disabled = currentPage === 1;
+                document.getElementById('next-btn').disabled = currentPage === 13;
+                
+                animateText();
+            }
+        }
+
+        // Text animation
+        function animateText() {
+            const elements = document.querySelectorAll('.animated-text');
+            elements.forEach((el, index) => {
+                el.style.animation = 'none';
+                setTimeout(() => {
+                    el.style.animation = `fadeInUp 0.8s ease-out ${index * 0.2}s both`;
+                }, 50);
+            });
+        }
+
+        // Exercise functions
+        function checkExercise(exerciseNum, correctAnswer) {
+            const userAnswer = document.getElementById(`exercise-${exerciseNum}`).value.trim();
+            const resultDiv = document.getElementById(`result-${exerciseNum}`);
+            
+            if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+                resultDiv.textContent = "✅ Benar! Jawaban Anda tepat.";
+                resultDiv.className = "result correct";
+            } else {
+                resultDiv.textContent = `❌ Salah. Jawaban yang benar adalah: ${correctAnswer}`;
+                resultDiv.className = "result incorrect";
+            }
+            
+            resultDiv.style.display = "block";
+        }
+
+        // Simulation functions
+        function convertDecimalToBinary() {
+            const decimal = parseInt(document.getElementById('decimal-input').value);
+            const resultDiv = document.getElementById('binary-result');
+            
+            if (isNaN(decimal) || decimal < 0) {
+                resultDiv.textContent = "Masukkan bilangan desimal yang valid (≥ 0)";
+                return;
+            }
+            
+            const binary = decimal.toString(2);
+            resultDiv.innerHTML = `
+                <strong>${decimal}₁₀ = ${binary}₂</strong><br>
+                <small>Proses: ${decimal} dalam biner adalah ${binary}</small>
+            `;
+        }
+
+        function convertBinaryToDecimal() {
+            const binary = document.getElementById('binary-input').value.trim();
+            const resultDiv = document.getElementById('decimal-result');
+            
+            if (!/^[01]+$/.test(binary)) {
+                resultDiv.textContent = "Masukkan bilangan biner yang valid (hanya 0 dan 1)";
+                return;
+            }
+            
+            const decimal = parseInt(binary, 2);
+            resultDiv.innerHTML = `
+                <strong>${binary}₂ = ${decimal}₁₀</strong><br>
+                <small>Proses: ${binary} dalam desimal adalah ${decimal}</small>
+            `;
+        }
+
+        function addBinaryNumbers() {
+            const num1 = document.getElementById('binary-num1').value.trim();
+            const num2 = document.getElementById('binary-num2').value.trim();
+            const resultDiv = document.getElementById('addition-result');
+            
+            if (!/^[01]+$/.test(num1) || !/^[01]+$/.test(num2)) {
+                resultDiv.textContent = "Masukkan bilangan biner yang valid (hanya 0 dan 1)";
+                return;
+            }
+            
+            const decimal1 = parseInt(num1, 2);
+            const decimal2 = parseInt(num2, 2);
+            const sum = decimal1 + decimal2;
+            const binarySum = sum.toString(2);
+            
+            resultDiv.innerHTML = `
+                <strong>${num1}₂ + ${num2}₂ = ${binarySum}₂</strong><br>
+                <small>Dalam desimal: ${decimal1} + ${decimal2} = ${sum}</small>
+            `;
+        }
+
+        // Quiz functions
+        function startQuizTimer() {
+            quizTimer = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById('timer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(quizTimer);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            if (currentQuestion >= quizQuestions.length) {
+                finishQuiz();
+                return;
+            }
+            
+            const question = quizQuestions[currentQuestion];
+            document.getElementById('question-number').textContent = currentQuestion + 1;
+            document.getElementById('question-text').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'option';
+                button.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+                button.onclick = () => selectOption(index, button);
+                optionsContainer.appendChild(button);
+            });
+            
+            // Update navigation
+            document.getElementById('quiz-prev').disabled = currentQuestion === 0;
+            document.getElementById('quiz-next').textContent = 
+                currentQuestion === quizQuestions.length - 1 ? 'Selesai' : 'Selanjutnya →';
+        }
+
+        function selectOption(optionIndex, button) {
+            // Remove previous selection
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            
+            // Add selection to clicked option
+            button.classList.add('selected');
+            
+            // Store answer
+            quizAnswers[currentQuestion] = optionIndex;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizQuestions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion();
+            }
+        }
+
+        async function finishQuiz() {
+            clearInterval(quizTimer);
+            
+            // Calculate score
+            let score = 0;
+            quizAnswers.forEach((answer, index) => {
+                if (answer === quizQuestions[index].correct) {
+                    score++;
+                }
+            });
+            
+            // Save results to Data SDK
+            if (window.dataSdk) {
+                const quizResult = {
+                    quiz_score: score,
+                    quiz_answers: JSON.stringify(quizAnswers),
+                    completion_time: new Date().toISOString(),
+                    student_name: "Mahasiswa"
+                };
+                
+                const saveResult = await window.dataSdk.create(quizResult);
+                if (!saveResult.isOk) {
+                    console.error("Failed to save quiz result");
+                }
+            }
+            
+            // Show results
+            document.getElementById('quiz-card').style.display = 'none';
+            document.querySelector('.quiz-nav').style.display = 'none';
+            document.getElementById('quiz-result').style.display = 'block';
+            document.getElementById('final-score').textContent = `${score}/10`;
+            
+            let message = "";
+            if (score >= 9) message = "Excellent! Pemahaman Anda sangat baik!";
+            else if (score >= 7) message = "Good! Anda memahami materi dengan baik.";
+            else if (score >= 5) message = "Fair. Perlu belajar lebih lanjut.";
+            else message = "Perlu belajar lebih giat lagi.";
+            
+            document.getElementById('score-message').textContent = message;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            quizAnswers = [];
+            timeLeft = 900;
+            quizStarted = false;
+            
+            document.getElementById('quiz-card').style.display = 'block';
+            document.querySelector('.quiz-nav').style.display = 'flex';
+            document.getElementById('quiz-result').style.display = 'none';
+            
+            loadQuestion();
+            startQuizTimer();
+            quizStarted = true;
+        }
+
+        // Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9906b4f5532e5542',t:'MTc2MDc3NjU3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
